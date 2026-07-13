@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow - Plan. Focus. Achieve.</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container min-h-screen bg-gradient-to-b from-slate-900 via-slate-950 to-black p-6">
+      <div
+        class="grid grid-cols-12 grid-rows-[1.1fr_1fr_0.8fr] gap-6 h-[calc(100vh-48px)]"
+      >
+        <div
+  class="overview col-span-8 bg-slate-900 rounded-3xl border border-slate-800 text-white p-6"
+>
+  <div class="flex items-start justify-between mb-6">
+    <div>
+      <h2 class="text-2xl font-bold">Productivity Overview</h2>
+      <p class="text-slate-400 mt-1">
+        You're on a roll today — keep the momentum going.
+      </p>
+    </div>
+
+    <div
+      class="px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm"
+    >
+      +12%
+    </div>
+  </div>
+
+  <div class="grid grid-cols-4 gap-4 h-[calc(100%-80px)]">
+
+    <!-- Score -->
+    <div
+      class="bg-slate-950 rounded-2xl border border-slate-800 flex flex-col justify-center items-center"
+    >
+      <div
+        class="w-28 h-28 rounded-full border-[10px] border-cyan-500/20 flex items-center justify-center"
+      >
+        <div class="text-center">
+          <h3 class="text-4xl font-bold">85</h3>
+          <p class="text-xs text-slate-400 tracking-wider mt-1">SCORE</p>
+        </div>
+      </div>
+
+      <p class="text-slate-400 mt-4">Productivity</p>
+    </div>
+
+    <!-- Right Metrics -->
+    <div class="col-span-3 grid grid-cols-3 grid-rows-2 gap-4">
+
+      <div class="bg-slate-950 rounded-2xl border border-slate-800 p-4">
+        <p class="text-slate-400 text-sm">Daily Progress</p>
+        <h3 class="text-4xl font-bold mt-2">72%</h3>
+      </div>
+
+      <div class="bg-slate-950 rounded-2xl border border-slate-800 p-4">
+        <p class="text-slate-400 text-sm">Focus Time</p>
+        <h3 class="text-4xl font-bold mt-2">4h 12m</h3>
+      </div>
+
+      <div class="bg-slate-950 rounded-2xl border border-slate-800 p-4">
+        <p class="text-slate-400 text-sm">Day Streak</p>
+        <h3 class="text-4xl font-bold mt-2">18</h3>
+      </div>
+
+      <div class="bg-slate-950 rounded-2xl border border-slate-800 p-4">
+        <p class="text-slate-400 text-sm">Tasks Done</p>
+        <h3 class="text-4xl font-bold mt-2">9/12</h3>
+      </div>
+
+      <div
+        class="col-span-2 bg-slate-950 rounded-2xl border border-slate-800 p-4 flex flex-col justify-center"
+      >
+        <h4 class="font-semibold text-cyan-400">
+          ✨ In the zone
+        </h4>
+
+        <p class="text-slate-400 mt-2">
+          Deep focus streak detected — protect it.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+        <div
+          class="pomodoro col-span-4 row-span-2 bg-slate-900 rounded-3xl border border-slate-800 text-white p-6"
+        >
+          Pomodoro
+        </div>
+        <div
+          class="todo col-span-4 bg-slate-900 rounded-3xl border border-slate-800 text-white p-6"
+        >
+          <div class="flex justify-between items-start mb-5">
+  <div>
+    <h3 class="text-xl font-semibold">Today's Tasks</h3>
+    <p class="text-slate-400 text-sm">9 of 12 completed</p>
+  </div>
+
+  <button
+    class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xl"
+  >
+    +
+  </button>
+</div>
+
+<div class="space-y-3">
+
+  <div
+    class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800"
+  >
+    <span>☑ Review design specs</span>
+
+    <span
+      class="px-3 py-1 text-xs rounded-full bg-slate-800 text-slate-300"
+    >
+      Done
+    </span>
+  </div>
+
+  <div
+    class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800"
+  >
+    <span>◯ Ship dashboard v2</span>
+
+    <span
+      class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300"
+    >
+      High
+    </span>
+  </div>
+
+  <div
+    class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800"
+  >
+    <span>◯ Client sync call</span>
+
+    <span
+      class="px-3 py-1 text-xs rounded-full bg-slate-800 text-slate-300"
+    >
+      Med
+    </span>
+  </div>
+</div>
+
+<div class="mt-8">
+  <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+    <div class="h-full w-3/4 bg-cyan-400"></div>
+  </div>
+</div>
+        </div>
+        <div
+          class="planner col-span-4 bg-slate-900 rounded-3xl border border-slate-800 text-white p-6"
+        >
+          <h3 class="text-xl font-semibold mb-5">
+  Daily Planner
+</h3>
+
+<div class="space-y-5">
+
+  <div class="flex gap-4">
+    <span class="text-slate-400">09:00</span>
+
+    <div
+      class="border-l-2 border-cyan-400 pl-3"
+    >
+      Morning standup
+    </div>
+  </div>
+
+  <div class="flex gap-4">
+    <span class="text-cyan-400">10:30</span>
+
+    <div
+      class="border-l-2 border-cyan-400 pl-3 flex items-center gap-2"
+    >
+      <span>Deep work block</span>
+
+      <span
+        class="text-xs px-2 py-1 rounded-full bg-cyan-500/20 text-cyan-300"
+      >
+        NOW
+      </span>
+    </div>
+  </div>
+
+  <div class="flex gap-4">
+    <span class="text-slate-400">14:00</span>
+
+    <div
+      class="border-l-2 border-cyan-400 pl-3"
+    >
+      Design review
+    </div>
+  </div>
+
+</div>
+        </div>
+        <div
+          class="goals col-span-3 bg-slate-900 rounded-3xl border border-slate-800 text-white p-6"
+        >
+          Goals
+        </div>
+        <div
+          class="weather col-span-3 bg-slate-900 rounded-3xl border border-slate-800 text-white p-6"
+        >
+          Weather
+        </div>
+        <div
+          class="quote col-span-6 bg-slate-900 rounded-3xl border border-slate-800 text-white p-6"
+        >
+          Quote
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

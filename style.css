@@ -1,0 +1,8 @@
+.card{
+    @apply bg-slate-900
+    rounded-3xl
+    border
+    border-slate-800
+    text-white
+    p-6;
+}
