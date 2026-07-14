@@ -6,232 +6,194 @@
     <title>FocusFlow - Plan. Focus. Achieve.</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="style.css" />
-  <base target="_blank">
-</head>
-  <body>
-    <div class="container mx-auto w-full min-h-screen lg:h-screen bg-gradient-to-b from-slate-900 via-slate-950 to-black p-4 sm:p-6 lg:p-4 flex flex-col lg:overflow-hidden">
-      <div class="appHeaderRow flex justify-between items-center mb-4 shrink-0">
-        <div class="appHeader">
-          <h1 class="text-2xl sm:text-3xl font-bold text-white">FocusFlow</h1>
-          <p class="text-slate-400 text-sm sm:text-base">Plan. Focus. Achieve.</p>
+  </head>
+  <body class="ff-body">
+    <div class="ff-wrapper">
+
+      <div class="ff-header">
+        <div>
+          <h1 class="ff-logo">FocusFlow</h1>
+          <p class="ff-tagline">Plan. Focus. Achieve.</p>
         </div>
-        <div class="text-right">
-          <p class="text-white font-medium text-sm sm:text-base">Tuesday, Mar 18</p>
-          <p class="text-slate-400 text-sm sm:text-base">09:41 AM</p>
+        <div class="ff-header-right">
+          <button id="masterResetBtn" class="ff-reset-btn" title="Reset all data">⟳ Reset All</button>
+          <button id="themeToggle" class="ff-theme-btn">☀</button>
+          <div class="ff-datetime">
+            <p id="dateDisplay" class="ff-date">—</p>
+            <p id="timeDisplay" class="ff-time">—</p>
+          </div>
         </div>
       </div>
 
-      <div class="dashGrid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_minmax(0,0.93fr)_minmax(0,0.74fr)] gap-4 lg:flex-1 lg:min-h-0">
+      <div class="ff-grid">
 
-        <div class="overview md:col-span-2 lg:col-span-8 bg-slate-900 rounded-3xl border border-slate-800 text-white p-4 flex flex-col min-h-0">
-          <div class="flex items-start justify-between mb-3 shrink-0">
+        <div class="ff-card overview">
+          <div class="ff-card-head">
             <div>
-              <h2 class="cardTitle text-xl font-bold">Productivity Overview</h2>
-              <p class="cardSub text-slate-400 mt-1 text-sm">You're on a roll today — keep the momentum going.</p>
+              <h2 class="ff-card-title">Productivity Overview</h2>
+              <p id="overviewSub" class="ff-card-sub">Welcome back</p>
             </div>
-            <div class="px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm shrink-0">+12%</div>
+            <span class="ff-badge">+12%</span>
           </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-4 gap-3 lg:gap-4 lg:flex-1 lg:min-h-0">
-            <div class="bg-slate-950 rounded-2xl border border-slate-800 flex flex-col justify-center items-center p-4 min-h-0">
-              <div class="scoreRing w-24 h-24 rounded-full border-[10px] border-cyan-500/20 flex items-center justify-center shrink-0">
+          <div class="ff-overview-inner">
+            <div class="ff-score-cell">
+              <div class="ff-score-ring">
                 <div class="text-center">
-                  <h3 class="text-3xl font-bold">85</h3>
-                  <p class="text-xs text-slate-400 tracking-wider mt-1">SCORE</p>
+                  <div id="scoreVal" class="ff-score-num">—</div>
+                  <div class="ff-score-label">SCORE</div>
                 </div>
               </div>
-              <p class="text-slate-400 mt-3 text-sm">Productivity</p>
+              <p class="ff-score-sub">Productivity</p>
             </div>
-
-            <div class="lg:col-span-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-rows-2 gap-3 lg:gap-4 min-h-0">
-              <div class="metricCell bg-slate-950 rounded-2xl border border-slate-800 p-3">
-                <p class="text-slate-400 text-xs">Daily Progress</p>
-                <h3 class="metricVal text-2xl font-bold mt-1">72%</h3>
+            <div class="ff-metrics-grid">
+              <div class="ff-metric">
+                <p class="ff-metric-label">Daily Progress</p>
+                <h3 id="progressVal" class="ff-metric-val">—</h3>
               </div>
-
-              <div class="metricCell bg-slate-950 rounded-2xl border border-slate-800 p-3">
-                <p class="text-slate-400 text-xs">Focus Time</p>
-                <h3 class="metricVal text-2xl font-bold mt-1">4h 12m</h3>
+              <div class="ff-metric">
+                <p class="ff-metric-label">Focus Time</p>
+                <h3 id="focusTimeVal" class="ff-metric-val">—</h3>
               </div>
-
-              <div class="metricCell bg-slate-950 rounded-2xl border border-slate-800 p-3">
-                <p class="text-slate-400 text-xs">Day Streak</p>
-                <h3 class="metricVal text-2xl font-bold mt-1">18</h3>
+              <div class="ff-metric">
+                <p class="ff-metric-label">Day Streak</p>
+                <h3 id="streakVal" class="ff-metric-val">—</h3>
               </div>
-
-              <div class="metricCell bg-slate-950 rounded-2xl border border-slate-800 p-3">
-                <p class="text-slate-400 text-xs">Tasks Done</p>
-                <h3 class="metricVal text-2xl font-bold mt-1">9/12</h3>
+              <div class="ff-metric">
+                <p class="ff-metric-label">Tasks Done</p>
+                <h3 id="tasksDoneVal" class="ff-metric-val">—</h3>
               </div>
-
-              <div class="metricCell col-span-2 bg-slate-950 rounded-2xl border border-slate-800 p-3 flex flex-col justify-center">
-                <h4 class="font-semibold text-cyan-400 text-sm">✨ In the zone</h4>
-                <p class="text-slate-400 mt-1 text-sm">Deep focus streak detected — protect it.</p>
+              <div class="ff-metric ff-metric-wide">
+                <h4 id="streakLabel" class="ff-insight-title">✨ Loading...</h4>
+                <p id="streakMsg" class="ff-insight-sub"></p>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="pomodoro md:col-span-2 lg:col-span-4 lg:row-span-2 bg-slate-900 rounded-3xl border border-slate-800 text-white p-4 flex flex-col min-h-0">
-          <div class="flex justify-between items-center mb-4 shrink-0">
-            <h3 class="cardTitle text-xl font-semibold">Focus Session</h3>
-            <span class="px-3 py-1 rounded-full text-sm bg-cyan-500/20 text-cyan-300">Session 3</span>
+        <div class="ff-card pomodoro">
+          <div class="ff-card-head">
+            <h3 class="ff-card-title">Focus Session</h3>
+            <span id="sessionLabel" class="ff-badge ff-badge-cyan">Work</span>
           </div>
-
-          <div class="flex flex-col items-center justify-center flex-1 min-h-0">
-            <div class="timerRing w-40 h-40 sm:w-48 sm:h-48 rounded-full border-[12px] border-cyan-500/20 flex items-center justify-center shrink-0">
-              <div class="text-center">
-                <h2 class="text-4xl font-bold">17:24</h2>
-                <p class="text-slate-400 mt-2 tracking-widest text-sm">DEEP WORK</p>
+          <div class="ff-pomo-body">
+            <div class="ff-timer-ring">
+              <svg class="ff-timer-svg" viewBox="0 0 100 100">
+                <circle id="timerArc" cx="50" cy="50" r="44" fill="none" stroke="#06b6d4" stroke-width="5" stroke-dasharray="276.46" stroke-dashoffset="0" stroke-linecap="round"/>
+              </svg>
+              <div class="ff-timer-inner">
+                <div id="timerDisplay" class="ff-timer-num">25:00</div>
+                <div id="timerMode" class="ff-timer-mode">DEEP WORK</div>
               </div>
             </div>
-
-            <div class="ctlRow flex gap-4 mt-4 shrink-0">
-              <button class="w-12 h-12 rounded-full bg-slate-800">↺</button>
-              <button class="w-14 h-14 rounded-full bg-cyan-500 text-black font-bold">❚❚</button>
-              <button class="w-12 h-12 rounded-full bg-slate-800">▶</button>
+            <div class="ff-ctl-row">
+              <button id="resetBtn" class="ff-btn-sm" title="Reset timer">↺</button>
+              <button id="startPauseBtn" class="ff-btn-lg">▶</button>
+              <button id="skipBtn" class="ff-btn-sm" title="Skip to next session">⏭</button>
             </div>
-
-            <div class="statRow grid grid-cols-3 gap-3 mt-4 w-full">
-              <div class="bg-slate-950 rounded-2xl border border-slate-800 p-3 text-center">
-                <h4 class="text-xl font-bold">6</h4>
-                <p class="text-xs text-slate-400">Sessions</p>
+            <div class="ff-stat-row">
+              <div class="ff-stat-cell">
+                <div class="ff-stat-adj">
+                  <button id="sessionDec" class="ff-adj-btn">−</button>
+                  <div id="sessionCount" class="ff-stat-num">0</div>
+                  <button id="sessionInc" class="ff-adj-btn">+</button>
+                </div>
+                <div class="ff-stat-label">Sessions</div>
               </div>
-
-              <div class="bg-slate-950 rounded-2xl border border-slate-800 p-3 text-center">
-                <h4 class="text-xl font-bold">25m</h4>
-                <p class="text-xs text-slate-400">Interval</p>
+              <div class="ff-stat-cell ff-stat-cell-dur">
+                <div class="ff-dur-row">
+                  <button id="workDec" class="ff-adj-btn">−</button>
+                  <div id="intervalDisplay" class="ff-stat-num">25m</div>
+                  <button id="workInc" class="ff-adj-btn">+</button>
+                </div>
+                <div class="ff-stat-label">Work min</div>
               </div>
-
-              <div class="bg-slate-950 rounded-2xl border border-slate-800 p-3 text-center">
-                <h4 class="text-xl font-bold">2h 30m</h4>
-                <p class="text-xs text-slate-400">Total</p>
+              <div class="ff-stat-cell ff-stat-cell-dur">
+                <div class="ff-dur-row">
+                  <button id="breakDec" class="ff-adj-btn">−</button>
+                  <div id="totalFocusDisplay" class="ff-stat-num">5m</div>
+                  <button id="breakInc" class="ff-adj-btn">+</button>
+                </div>
+                <div class="ff-stat-label">Break min</div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="todo lg:col-span-4 bg-slate-900 rounded-3xl border border-slate-800 text-white p-4 flex flex-col min-h-0">
-          <div class="cardHead flex justify-between items-start mb-3 shrink-0">
+        <div class="ff-card todo">
+          <div class="ff-card-head">
             <div>
-              <h3 class="cardTitle text-xl font-semibold">Today's Tasks</h3>
-              <p class="text-slate-400 text-sm">9 of 12 completed</p>
+              <h3 class="ff-card-title">Today's Tasks</h3>
+              <p id="taskSummary" class="ff-card-sub">0 of 0 completed</p>
             </div>
-            <button class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xl shrink-0">+</button>
+            <button id="addTaskBtn" class="ff-add-btn">+</button>
           </div>
-
-          <div class="taskList space-y-2">
-            <div class="taskRow flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">
-              <span>☑ Review design specs</span>
-              <span class="px-3 py-1 text-xs rounded-full bg-slate-800 text-slate-300 shrink-0">Done</span>
-            </div>
-
-            <div class="taskRow flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">
-              <span>◯ Ship dashboard v2</span>
-              <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300 shrink-0">High</span>
-            </div>
-
-            <div class="taskRow flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">
-              <span>◯ Client sync call</span>
-              <span class="px-3 py-1 text-xs rounded-full bg-slate-800 text-slate-300 shrink-0">Med</span>
-            </div>
+          <div id="addTaskForm" class="ff-form hidden">
+            <input id="taskInput" type="text" placeholder="Add a task..." class="ff-input flex-1" />
+            <select id="taskPriority" class="ff-select">
+              <option value="High">High</option>
+              <option value="Med" selected>Med</option>
+              <option value="Low">Low</option>
+            </select>
+            <button id="submitTaskBtn" class="ff-submit-btn">Add</button>
           </div>
-
-          <div class="barWrap mt-auto pt-3">
-            <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full w-3/4 bg-cyan-400"></div>
+          <div id="taskList" class="ff-list"></div>
+          <div class="ff-progress-wrap">
+            <div class="ff-progress-track">
+              <div id="taskProgressBar" class="ff-progress-fill" style="width:0%"></div>
             </div>
           </div>
         </div>
 
-        <div class="planner lg:col-span-4 bg-slate-900 rounded-3xl border border-slate-800 text-white p-4 min-h-0">
-          <h3 class="cardTitle text-xl font-semibold mb-3">Daily Planner</h3>
+        <div class="ff-card planner">
+          <div class="ff-card-head">
+            <h3 class="ff-card-title">Daily Planner</h3>
+            <button id="addPlanBtn" class="ff-add-btn-sm">+</button>
+          </div>
+          <div id="addPlanForm" class="ff-form hidden">
+            <input id="planTime" type="time" class="ff-input ff-input-time" />
+            <input id="planText" type="text" placeholder="What's planned?" class="ff-input flex-1" />
+            <button id="submitPlanBtn" class="ff-submit-btn">Add</button>
+          </div>
+          <div id="plannerList" class="ff-list ff-planner-list"></div>
+        </div>
 
-          <div class="space-y-3 text-sm">
-            <div class="flex gap-4">
-              <span class="text-slate-400">09:00</span>
-              <div class="border-l-2 border-cyan-400 pl-3">Morning standup</div>
-            </div>
+        <div class="ff-card goals">
+          <div class="ff-card-head">
+            <h3 class="ff-card-title">Daily Goals</h3>
+            <button id="addGoalBtn" class="ff-add-btn-sm">+</button>
+          </div>
+          <div id="addGoalForm" class="ff-form hidden">
+            <input id="goalInput" type="text" placeholder="Add a goal..." class="ff-input flex-1" />
+            <button id="submitGoalBtn" class="ff-submit-btn">Add</button>
+          </div>
+          <div id="goalList" class="ff-list"></div>
+          <p id="goalSummary" class="ff-goal-summary">0 of 0 completed</p>
+        </div>
 
-            <div class="flex gap-4">
-              <span class="text-cyan-400">10:30</span>
-              <div class="border-l-2 border-cyan-400 pl-3 flex items-center gap-2">
-                <span>Deep work block</span>
-                <span class="text-xs px-2 py-1 rounded-full bg-cyan-500/20 text-cyan-300">NOW</span>
-              </div>
-            </div>
-
-            <div class="flex gap-4">
-              <span class="text-slate-400">14:00</span>
-              <div class="border-l-2 border-cyan-400 pl-3">Design review</div>
-            </div>
+        <div class="ff-card weather">
+          <h3 id="weatherCity" class="ff-weather-city">Detecting...</h3>
+          <div id="weatherTemp" class="ff-weather-temp">—</div>
+          <p id="weatherCondition" class="ff-weather-cond">—</p>
+          <div class="ff-weather-rows">
+            <div class="ff-weather-row"><span>Humidity</span><span id="weatherHumidity">—</span></div>
+            <div class="ff-weather-row"><span>Wind</span><span id="weatherWind">—</span></div>
+            <div class="ff-weather-row"><span>Feels Like</span><span id="weatherFeels">—</span></div>
           </div>
         </div>
 
-        <div class="goals lg:col-span-3 bg-slate-900 rounded-3xl border border-slate-800 text-white p-4 min-h-0">
-          <h3 class="text-lg font-semibold mb-3">Daily Goals</h3>
-
-          <div class="goalList space-y-3">
-            <div>
-              <div class="flex justify-between text-sm">
-                <span>Deep Work Sessions</span>
-                <span>2/3</span>
-              </div>
-              <div class="h-2 bg-slate-800 rounded-full mt-1.5">
-                <div class="h-full w-2/3 bg-cyan-400 rounded-full"></div>
-              </div>
+        <div class="ff-card quote">
+          <div class="ff-quote-inner">
+            <div class="ff-quote-top">
+              <p class="ff-quote-label">Daily Motivation</p>
+              <button id="newQuoteBtn" class="ff-quote-btn">New quote</button>
             </div>
-
-            <div>
-              <div class="flex justify-between text-sm">
-                <span>Exercise 30 mins</span>
-                <span>1/1</span>
-              </div>
-              <div class="h-2 bg-slate-800 rounded-full mt-1.5">
-                <div class="h-full w-full bg-green-400 rounded-full"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-sm">
-                <span>Read 20 pages</span>
-                <span>0/1</span>
-              </div>
-              <div class="h-2 bg-slate-800 rounded-full mt-1.5"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="weather lg:col-span-3 bg-slate-900 rounded-3xl border border-slate-800 text-white p-4 min-h-0">
-          <h3 class="text-lg font-semibold">Rajkot</h3>
-          <h2 class="text-3xl font-bold mt-2">31°</h2>
-          <p class="text-slate-400 mt-1.5 text-sm">☀ Partly Cloudy</p>
-
-          <div class="wxRows mt-4 space-y-1.5 text-xs text-slate-400">
-            <div class="flex justify-between">
-              <span>Humidity</span>
-              <span>64%</span>
-            </div>
-            <div class="flex justify-between">
-              <span>Wind</span>
-              <span>12 km/h</span>
-            </div>
-            <div class="flex justify-between">
-              <span>Feels Like</span>
-              <span>34°C</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="quote md:col-span-2 lg:col-span-6 bg-slate-900 rounded-3xl border border-slate-800 text-white p-4 min-h-0">
-          <div class="h-full flex flex-col justify-center">
-            <p class="text-slate-400 mb-2 text-sm">Daily Motivation</p>
-            <blockquote class="text-lg font-medium leading-relaxed">“Discipline is choosing between what you want now and what you want most.”</blockquote>
-            <p class="mt-3 text-slate-500 text-sm">— Abraham Lincoln</p>
+            <blockquote id="quoteText" class="ff-quote-text">Loading...</blockquote>
+            <p id="quoteAuthor" class="ff-quote-author">—</p>
           </div>
         </div>
 
       </div>
     </div>
+    <script src="script.js"></script>
   </body>
 </html>

@@ -1,378 +1,1112 @@
-.card {
-    background-color: #0f172a;
-    border-radius: 1.5rem;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+.ff-body {
+    background: linear-gradient(160deg, #0f172a 0%, #020617 60%, #000 100%);
+    min-height: 100%;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: #fff;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.flex-1 {
+    flex: 1;
+    min-width: 0;
+}
+
+.ff-wrapper {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    min-height: 100vh;
+}
+
+.ff-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    margin-bottom: 0.875rem;
+}
+
+.ff-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.ff-tagline {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 0.125rem;
+}
+
+.ff-header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.ff-reset-btn {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+}
+
+.ff-reset-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.45);
+}
+
+.ff-theme-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.ff-theme-btn:hover {
+    border-color: #06b6d4;
+    color: #06b6d4;
+}
+
+.ff-datetime {
+    text-align: right;
+}
+
+.ff-date {
+    font-size: 0.8125rem;
+    color: #fff;
+    font-weight: 500;
+}
+
+.ff-time {
+    font-size: 0.8125rem;
+    color: #94a3b8;
+}
+
+.ff-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.ff-card {
+    background: #0f172a;
     border: 1px solid #1e293b;
-    color: #ffffff;
-    padding: 1.5rem;
+    border-radius: 1.25rem;
+    padding: 0.875rem 1rem;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.ff-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-shrink: 0;
+    margin-bottom: 0.625rem;
+}
+
+.ff-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.ff-card-sub {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 0.125rem;
+}
+
+.ff-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    color: #67e8f9;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.ff-badge-cyan {
+    background: rgba(6, 182, 212, 0.15);
+    color: #67e8f9;
+}
+
+.ff-overview-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    min-height: 0;
+}
+
+.ff-score-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 0.875rem;
+    padding: 0.75rem;
+    gap: 0.375rem;
+    flex-shrink: 0;
+}
+
+.ff-score-ring {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    border: 7px solid rgba(6, 182, 212, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ff-score-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+}
+
+.ff-score-label {
+    font-size: 0.55rem;
+    color: #64748b;
+    letter-spacing: 0.08em;
+    margin-top: 0.125rem;
+}
+
+.ff-score-sub {
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+.ff-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    flex: 1;
+    min-height: 0;
+}
+
+.ff-metric {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.625rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ff-metric-label {
+    font-size: 0.65rem;
+    color: #64748b;
+}
+
+.ff-metric-val {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 0.1rem;
+    line-height: 1.2;
+}
+
+.ff-metric-wide {
+    grid-column: span 2;
+}
+
+.ff-insight-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #67e8f9;
+}
+
+.ff-insight-sub {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 0.2rem;
+}
+
+.ff-pomo-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+    gap: 0;
+}
+
+.ff-timer-ring {
+    position: relative;
+    width: 9rem;
+    height: 9rem;
+    border-radius: 50%;
+    border: 10px solid rgba(6, 182, 212, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ff-timer-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+#timerArc {
+    transition: stroke-dashoffset 0.9s linear;
+}
+
+.ff-timer-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.ff-timer-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+}
+
+.ff-timer-mode {
+    font-size: 0.55rem;
+    color: #64748b;
+    letter-spacing: 0.1em;
+    margin-top: 0.375rem;
+}
+
+.ff-ctl-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.875rem;
+    flex-shrink: 0;
+}
+
+.ff-btn-sm {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    background: #1e293b;
+    border: none;
+    border-radius: 50%;
+    transition: background 0.15s;
+}
+
+.ff-btn-sm:hover {
+    background: #334155;
+}
+
+.ff-btn-lg {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.125rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #06b6d4;
+    color: #000;
+    font-weight: 700;
+    border: none;
+    border-radius: 50%;
+    transition: background 0.15s;
+}
+
+.ff-btn-lg:hover {
+    background: #22d3ee;
+}
+
+.ff-stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.875rem;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.ff-stat-cell {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 0.75rem;
+    padding: 0.4rem 0.25rem;
+    text-align: center;
+}
+
+.ff-stat-adj {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+}
+
+.ff-dur-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+}
+
+.ff-adj-btn {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    border-radius: 0.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+    padding: 0;
+}
+
+.ff-adj-btn:hover {
+    background: #334155;
+    color: #06b6d4;
+}
+
+.ff-stat-num {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.ff-stat-label {
+    font-size: 0.6rem;
+    color: #64748b;
+    margin-top: 0.1rem;
+}
+
+.ff-form {
+    display: flex;
+    gap: 0.375rem;
+    margin-bottom: 0.5rem;
+    flex-shrink: 0;
+}
+
+.ff-input {
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 0.625rem;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.75rem;
+    color: #fff;
+    outline: none;
+    min-width: 0;
+}
+
+.ff-input:focus {
+    border-color: rgba(6, 182, 212, 0.5);
+}
+
+.ff-input::placeholder {
+    color: #475569;
+}
+
+.ff-input-time {
+    flex-shrink: 0;
+    width: 7rem;
+}
+
+.ff-select {
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 0.625rem;
+    padding: 0.375rem 0.375rem;
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    outline: none;
+    flex-shrink: 0;
+}
+
+.ff-submit-btn {
+    background: #06b6d4;
+    color: #000;
+    border: none;
+    border-radius: 0.625rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+.ff-submit-btn:hover {
+    background: #22d3ee;
+}
+
+.ff-add-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    color: #67e8f9;
+    font-size: 1.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+    line-height: 1;
+}
+
+.ff-add-btn:hover {
+    background: rgba(6, 182, 212, 0.2);
+}
+
+.ff-add-btn-sm {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    color: #67e8f9;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+    line-height: 1;
+}
+
+.ff-add-btn-sm:hover {
+    background: rgba(6, 182, 212, 0.2);
+}
+
+.ff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3125rem;
+    overflow-y: auto;
+}
+
+.ff-list::-webkit-scrollbar {
+    width: 3px;
+}
+
+.ff-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ff-list::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 2px;
+}
+
+.ff-planner-list {
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.taskRow {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.5rem;
+    background: #020617;
+    border: 1px solid #1e293b;
+    font-size: 0.775rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.ff-progress-wrap {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    flex-shrink: 0;
+}
+
+.ff-progress-track {
+    height: 5px;
+    border-radius: 9999px;
+    background: #1e293b;
+    overflow: hidden;
+}
+
+.ff-progress-fill {
+    height: 100%;
+    background: #06b6d4;
+    border-radius: 9999px;
+    transition: width 0.4s;
+}
+
+.ff-goal-summary {
+    font-size: 0.7rem;
+    color: #475569;
+    margin-top: 0.375rem;
+    flex-shrink: 0;
+}
+
+.ff-weather-city {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.ff-weather-temp {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 0.25rem;
+    line-height: 1;
+}
+
+.ff-weather-cond {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 0.25rem;
+}
+
+.ff-weather-rows {
+    margin-top: auto;
+    padding-top: 0.625rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.ff-weather-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.ff-quote-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 0.375rem;
+}
+
+.ff-quote-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.ff-quote-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.ff-quote-btn {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.625rem;
+    border-radius: 9999px;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    color: #67e8f9;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.ff-quote-btn:hover {
+    background: rgba(6, 182, 212, 0.2);
+}
+
+.ff-quote-text {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: #fff;
+}
+
+.ff-quote-author {
+    font-size: 0.75rem;
+    color: #475569;
+    flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+    .ff-wrapper {
+        padding: 1.125rem;
+    }
+
+    .ff-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .overview {
+        grid-column: span 2;
+    }
+
+    .pomodoro {
+        grid-column: span 2;
+    }
+
+    .quote {
+        grid-column: span 2;
+    }
+
+    .ff-overview-inner {
+        flex-direction: row;
+    }
+
+    .ff-score-cell {
+        width: 160px;
+    }
+
+    .ff-metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 @media (min-width: 1024px) {
-    .statRow h4 {
-        font-size: 1.125rem;
-        line-height: 1.75rem;
-    }
-}
-
-@media (min-width: 1024px) and (min-height: 900px) {
-    .metricVal {
-        font-size: 2rem;
-        line-height: 2.25rem;
+    .ff-wrapper {
+        height: 100vh;
+        height: 100dvh;
+        min-height: unset;
+        overflow: hidden;
+        padding: 0.75rem 0.875rem;
     }
 
-    .metricCell {
-        padding: 0.875rem;
-    }
-
-    .scoreRing {
-        width: 7rem;
-        height: 7rem;
-    }
-
-    .timerRing {
-        width: 12rem;
-        height: 12rem;
-    }
-
-    .pomodoro h2 {
-        font-size: 2.75rem;
-        line-height: 1;
-    }
-
-    .statRow h4 {
-        font-size: 1.25rem;
-        line-height: 1.75rem;
-    }
-
-    .weather h2 {
-        font-size: 2.25rem;
-        line-height: 2.5rem;
-    }
-
-    .quote blockquote {
-        font-size: 1.25rem;
-    }
-
-    .cardSub {
-        font-size: 1rem;
-        line-height: 1.5rem;
-    }
-
-    .taskRow {
-        padding: 0.75rem;
-        font-size: 1rem;
-        line-height: 1.5rem;
-    }
-
-    .planner > div {
-        font-size: 1rem;
-        line-height: 1.5rem;
-    }
-
-    .ctlRow {
-        margin-top: 1.5rem;
-    }
-
-    .statRow {
-        margin-top: 1.5rem;
-    }
-}
-
-@media (min-width: 1024px) and (max-height: 820px) {
-    .dashGrid {
-        grid-template-rows: minmax(0, 1fr) minmax(0, 1.02fr) minmax(0, 0.82fr);
-    }
-
-    .metricVal {
-        font-size: 1.5rem;
-        line-height: 2rem;
-    }
-
-    .metricCell {
-        padding: 0.625rem;
-    }
-
-    .scoreRing {
-        width: 5.5rem;
-        height: 5.5rem;
-    }
-
-    .timerRing {
-        width: 9.5rem;
-        height: 9.5rem;
-    }
-
-    .pomodoro h2 {
-        font-size: 2rem;
-        line-height: 2.25rem;
-    }
-
-    .cardTitle {
-        font-size: 1.125rem;
-        line-height: 1.75rem;
-    }
-
-    .cardHead {
+    .ff-header {
         margin-bottom: 0.5rem;
     }
 
-    .taskRow {
-        padding: 0.375rem 0.625rem;
+    .ff-logo {
+        font-size: 1.625rem;
     }
 
-    .barWrap {
-        padding-top: 0.5rem;
+    .ff-tagline {
+        font-size: 0.825rem;
     }
 
-    .statRow > div {
-        padding: 0.625rem;
+    .ff-date {
+        font-size: 0.875rem;
     }
 
-    .goalList > * + * {
-        margin-top: 0.5rem;
+    .ff-time {
+        font-size: 0.875rem;
     }
 
-    .goalList .h-2 {
-        margin-top: 0.25rem;
-    }
-
-    .wxRows {
-        margin-top: 0.5rem;
-    }
-
-    .weather h2 {
-        font-size: 1.875rem;
-        line-height: 2.25rem;
-        margin-top: 0.25rem;
-    }
-}
-
-@media (min-width: 1024px) and (max-height: 700px) {
-    .overview,
-    .pomodoro,
-    .todo,
-    .planner,
-    .goals,
-    .weather,
-    .quote {
-        padding: 0.75rem;
-    }
-
-    .metricVal {
-        font-size: 1.25rem;
-        line-height: 1.75rem;
-        margin-top: 0.125rem;
-    }
-
-    .metricCell {
-        padding: 0.5rem;
-    }
-
-    .scoreRing {
-        width: 4.5rem;
-        height: 4.5rem;
-        border-width: 8px;
-    }
-
-    .timerRing {
-        width: 8rem;
-        height: 8rem;
-        border-width: 10px;
-    }
-
-    .pomodoro h2 {
-        font-size: 1.75rem;
-        line-height: 2rem;
-    }
-
-    .cardTitle {
-        font-size: 1rem;
-        line-height: 1.5rem;
-    }
-
-    .cardHead {
-        margin-bottom: 0.5rem;
-    }
-
-    .cardHead p {
-        font-size: 0.8125rem;
-    }
-
-    .taskRow {
-        padding: 0.25rem 0.625rem;
-        font-size: 0.75rem;
-    }
-
-    .taskList > * + * {
-        margin-top: 0.375rem;
-    }
-
-    .barWrap {
-        padding-top: 0.5rem;
-    }
-
-    .statRow > div {
-        padding: 0.5rem;
-    }
-
-    .ctlRow {
-        margin-top: 0.75rem;
-    }
-
-    .statRow {
-        margin-top: 0.75rem;
-    }
-
-    .goals h3 {
-        font-size: 1rem;
-        line-height: 1.5rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .goalList > * + * {
-        margin-top: 0.375rem;
-    }
-
-    .goalList .text-sm {
-        font-size: 0.8125rem;
-    }
-
-    .weather h3 {
-        font-size: 1rem;
-        line-height: 1.5rem;
-    }
-
-    .weather h2 {
-        font-size: 1.5rem;
-        line-height: 2rem;
-        margin-top: 0.125rem;
-    }
-
-    .weather > p {
-        margin-top: 0.25rem;
-    }
-
-    .wxRows {
-        margin-top: 0.375rem;
-    }
-
-    .quote blockquote {
-        font-size: 1rem;
-        line-height: 1.5rem;
-    }
-}
-
-@media (min-width: 1024px) and (max-height: 660px) {
-    .dashGrid {
+    .ff-grid {
+        display: grid;
+        flex: 1 1 0%;
+        min-height: 0;
+        overflow: hidden;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.62fr);
         gap: 0.625rem;
     }
 
-    .appHeaderRow {
-        margin-bottom: 0.5rem;
+    .overview {
+        grid-column: 1 / span 8;
+        grid-row: 1;
     }
 
-    .appHeader h1 {
-        font-size: 1.375rem;
-        line-height: 1.75rem;
+    .pomodoro {
+        grid-column: 9 / span 4;
+        grid-row: 1 / span 2;
     }
 
-    .appHeader p {
-        font-size: 0.8125rem;
+    .todo {
+        grid-column: 1 / span 4;
+        grid-row: 2;
     }
 
-    .overview,
-    .pomodoro,
-    .todo,
-    .planner,
-    .goals,
-    .weather,
+    .planner {
+        grid-column: 5 / span 4;
+        grid-row: 2;
+    }
+
+    .goals {
+        grid-column: 1 / span 3;
+        grid-row: 3;
+    }
+
+    .weather {
+        grid-column: 4 / span 3;
+        grid-row: 3;
+    }
+
     .quote {
-        padding: 0.625rem;
+        grid-column: 7 / span 6;
+        grid-row: 3;
     }
 
-    .metricVal {
-        font-size: 1.125rem;
-        line-height: 1.5rem;
+    .ff-card {
+        container-type: size;
+        min-height: 0;
+        overflow: hidden;
+        padding: 0.625rem 0.75rem;
     }
 
-    .metricCell {
-        padding: 0.375rem;
+    .ff-card-head {
+        margin-bottom: 0.4rem;
     }
 
-    .scoreRing {
-        width: 4rem;
-        height: 4rem;
+    .ff-card-title {
+        font-size: clamp(0.9rem, 1.8cqw, 1.15rem);
     }
 
-    .timerRing {
-        width: 7rem;
-        height: 7rem;
+    .ff-card-sub {
+        font-size: clamp(0.72rem, 1.1cqw, 0.825rem);
     }
 
-    .pomodoro h2 {
-        font-size: 1.5rem;
-        line-height: 2rem;
+    .ff-overview-inner {
+        flex-direction: row;
+        gap: 0.4rem;
+        margin-top: 0;
+        flex: 1;
+        min-height: 0;
     }
 
-    .cardTitle {
-        font-size: 0.9375rem;
-        line-height: 1.375rem;
+    .ff-score-cell {
+        width: clamp(80px, 16cqw, 150px);
+        padding: 0.4rem;
+        border-radius: 0.75rem;
+        gap: 0.25rem;
     }
 
-    .cardHead p {
-        font-size: 0.75rem;
+    .ff-score-ring {
+        width: clamp(2.75rem, 7cqw, 5rem);
+        height: clamp(2.75rem, 7cqw, 5rem);
+        border-width: clamp(4px, 0.7cqw, 7px);
+    }
+
+    .ff-score-num {
+        font-size: clamp(1.25rem, 2.2cqw, 1.875rem);
+    }
+
+    .ff-score-label {
+        font-size: clamp(0.55rem, 0.8cqw, 0.65rem);
+    }
+
+    .ff-score-sub {
+        font-size: clamp(0.7rem, 0.9cqw, 0.8rem);
+    }
+
+    .ff-metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 0.375rem;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .ff-metric {
+        padding: clamp(0.2rem, 0.6cqh, 0.4rem) clamp(0.3rem, 0.8cqw, 0.5rem);
+        border-radius: 0.625rem;
+    }
+
+    .ff-metric-label {
+        font-size: clamp(0.7rem, 0.85cqw, 0.8rem);
+    }
+
+    .ff-metric-val {
+        font-size: clamp(1.1rem, 1.8cqw, 1.625rem);
+    }
+
+    .ff-insight-title {
+        font-size: clamp(0.78rem, 1.1cqw, 0.9rem);
+    }
+
+    .ff-insight-sub {
+        font-size: clamp(0.73rem, 1cqw, 0.825rem);
+    }
+
+    .ff-pomo-body {
+        justify-content: center;
+        gap: clamp(0.5rem, 1.8cqh, 1.25rem);
+        padding: 0.25rem 0;
+    }
+
+    .ff-timer-ring {
+        width: clamp(5rem, 13cqw, 9.5rem);
+        height: clamp(5rem, 13cqw, 9.5rem);
+        border-width: clamp(5px, 1.1cqw, 10px);
+    }
+
+    .ff-timer-num {
+        font-size: clamp(1.625rem, 3.5cqw, 2.75rem);
+    }
+
+    .ff-timer-mode {
+        font-size: clamp(0.58rem, 0.9cqw, 0.7rem);
+        margin-top: 0.25rem;
+    }
+
+    .ff-ctl-row {
+        margin-top: 0;
+        gap: clamp(0.375rem, 1.2cqw, 0.75rem);
+    }
+
+    .ff-btn-sm {
+        width: clamp(1.75rem, 4cqw, 2.5rem);
+        height: clamp(1.75rem, 4cqw, 2.5rem);
+        font-size: clamp(0.75rem, 1.6cqw, 1rem);
+    }
+
+    .ff-btn-lg {
+        width: clamp(2.125rem, 4.75cqw, 3rem);
+        height: clamp(2.125rem, 4.75cqw, 3rem);
+        font-size: clamp(0.875rem, 1.8cqw, 1.125rem);
+    }
+
+    .ff-stat-row {
+        margin-top: 0;
+        gap: clamp(0.25rem, 0.6cqw, 0.5rem);
+    }
+
+    .ff-stat-cell {
+        padding: clamp(0.25rem, 0.7cqh, 0.5rem) 0.25rem;
+        border-radius: 0.625rem;
+    }
+
+    .ff-stat-num {
+        font-size: clamp(0.95rem, 1.8cqw, 1.2rem);
+    }
+
+    .ff-stat-label {
+        font-size: clamp(0.6rem, 0.85cqw, 0.7rem);
+    }
+
+    .ff-list {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
     }
 
     .taskRow {
-        font-size: 0.75rem;
+        padding: 0.3rem 0.5rem;
+        font-size: 0.8rem;
+        border-radius: 0.4375rem;
     }
 
-    .todo .px-3 {
-        padding-left: 0.625rem;
-        padding-right: 0.625rem;
-        padding-top: 0.0625rem;
-        padding-bottom: 0.0625rem;
+    .ff-weather-city {
+        font-size: clamp(0.9rem, 1.8cqw, 1.1rem);
     }
 
-    .taskList > * + * {
-        margin-top: 0.25rem;
-    }
-
-    .barWrap {
-        padding-top: 0.25rem;
-    }
-
-    .statRow {
-        margin-top: 0.5rem;
-    }
-
-    .ctlRow {
-        margin-top: 0.5rem;
-    }
-
-    .goals h3 {
-        font-size: 0.9375rem;
-        margin-bottom: 0.375rem;
-    }
-
-    .goalList .text-sm {
-        font-size: 0.75rem;
-    }
-
-    .goalList .h-2 {
+    .ff-weather-temp {
+        font-size: clamp(1.5rem, 3.5cqw, 2.375rem);
         margin-top: 0.125rem;
     }
 
-    .wxRows {
-        font-size: 0.6875rem;
-        margin-top: 0.25rem;
+    .ff-weather-cond {
+        font-size: clamp(0.72rem, 1.2cqw, 0.85rem);
+        margin-top: 0.125rem;
     }
 
-    .wxRows > * + * {
-        margin-top: 0.25rem;
+    .ff-weather-rows {
+        padding-top: 0.375rem;
+        gap: clamp(0.2rem, 0.4cqh, 0.3rem);
     }
 
-    .weather h2 {
-        font-size: 1.25rem;
-        line-height: 1.75rem;
+    .ff-weather-row {
+        font-size: clamp(0.7rem, 1.1cqw, 0.8rem);
     }
+
+    .ff-quote-text {
+        font-size: clamp(0.875rem, 1.5cqw, 1.125rem);
+        line-height: 1.5;
+    }
+
+    .ff-quote-label {
+        font-size: clamp(0.72rem, 1cqw, 0.8rem);
+    }
+
+    .ff-quote-author {
+        font-size: clamp(0.72rem, 1cqw, 0.8rem);
+    }
+
+    .ff-goal-summary {
+        font-size: clamp(0.68rem, 0.9cqw, 0.75rem);
+    }
+}
+
+@media (min-width: 1280px) {
+    .ff-wrapper {
+        padding: 0.875rem 1rem;
+    }
+
+    .ff-grid {
+        gap: 0.75rem;
+    }
+
+    .ff-card {
+        padding: 0.75rem 0.875rem;
+    }
+
+    .ff-timer-ring {
+        width: clamp(6rem, 12cqw, 10.5rem);
+        height: clamp(6rem, 12cqw, 10.5rem);
+    }
+}
+
+@media (min-width: 1536px) {
+    .ff-wrapper {
+        padding: 1rem 1.25rem;
+    }
+
+    .ff-grid {
+        gap: 0.875rem;
+    }
+
+    .ff-card {
+        padding: 0.875rem 1rem;
+    }
+
+    .ff-timer-ring {
+        width: clamp(7rem, 13cqw, 12rem);
+        height: clamp(7rem, 13cqw, 12rem);
+    }
+
+    .ff-score-ring {
+        width: clamp(3.5rem, 7.5cqw, 6rem);
+        height: clamp(3.5rem, 7.5cqw, 6rem);
+    }
+}
+
+.light-theme .ff-body {
+    background: linear-gradient(160deg, #e2e8f0, #f1f5f9, #fff);
+}
+
+.light-theme .ff-card {
+    background: #fff;
+    border-color: #e2e8f0;
+    color: #0f172a;
+}
+
+.light-theme .ff-metric,
+.light-theme .ff-score-cell,
+.light-theme .ff-stat-cell {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.light-theme .ff-metric-label,
+.light-theme .ff-score-label,
+.light-theme .ff-score-sub,
+.light-theme .ff-stat-label {
+    color: #64748b;
+}
+
+.light-theme .ff-metric-val,
+.light-theme .ff-score-num,
+.light-theme .ff-stat-num,
+.light-theme .ff-timer-num,
+.light-theme .ff-quote-text {
+    color: #0f172a;
+}
+
+.light-theme .ff-card-title,
+.light-theme .ff-logo,
+.light-theme .ff-date,
+.light-theme .ff-weather-city,
+.light-theme .ff-weather-temp {
+    color: #0f172a;
+}
+
+.light-theme .ff-card-sub,
+.light-theme .ff-tagline,
+.light-theme .ff-time,
+.light-theme .ff-weather-cond,
+.light-theme .ff-quote-label {
+    color: #64748b;
+}
+
+.light-theme .ff-weather-row,
+.light-theme .ff-goal-summary,
+.light-theme .ff-quote-author,
+.light-theme .ff-timer-mode {
+    color: #94a3b8;
+}
+
+.light-theme .taskRow {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #0f172a;
+}
+
+.light-theme .ff-input,
+.light-theme .ff-select {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+.light-theme .ff-progress-track {
+    background: #e2e8f0;
+}
+
+.light-theme .ff-timer-ring {
+    border-color: rgba(6, 182, 212, 0.25);
+}
+
+.light-theme .ff-theme-btn {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+    color: #64748b;
 }
